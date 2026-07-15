@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "CHANGE_ME"
+  },
+  "normalUser": {
+    "username": "test_user",
+    "password": "CHANGE_ME"
+  }
+}
