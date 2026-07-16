@@ -1,10 +1,10 @@
 {
   "admin": {
-    "username": "admin",
-    "password": "CHANGE_ME"
+    "username": "shixi-test01@leapfastai.com",
+    "password": "shixi-test01"
   },
-  "normalUser": {
-    "username": "test_user",
-    "password": "CHANGE_ME"
+  "smokeUser": {
+    "username": "shixi-test01@leapfastai.com",
+    "password": "shixi-test01"
   }
 }

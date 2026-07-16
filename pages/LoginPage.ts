@@ -2,7 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
-  readonly path = '/login'; // TODO: 按实际路由调整
+  readonly path = '/login';
 
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
@@ -10,15 +10,17 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    // TODO: 按实际页面调整定位器，优先使用 getByRole / getByTestId
-    this.usernameInput = page.getByRole('textbox', { name: '用户名' });
-    this.passwordInput = page.getByRole('textbox', { name: '密码' });
-    this.loginButton = page.getByRole('button', { name: '登录' });
+    this.usernameInput = page.getByLabel(/邮箱|用户名|账号/i).or(page.getByPlaceholder(/邮箱|用户名|账号/i));
+    this.passwordInput = page.getByLabel(/密码/i).or(page.getByPlaceholder(/密码/i));
+    this.loginButton = page.getByTestId('login-button');
   }
 
   async login(username: string, password: string) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await this.usernameInput.waitFor({ state: 'visible', timeout: 90000 });
+    await this.passwordInput.waitFor({ state: 'visible', timeout: 90000 });
+    await this.fill(this.usernameInput, username);
+    await this.fill(this.passwordInput, password);
+    await this.loginButton.waitFor({ state: 'visible', timeout: 90000 });
+    await this.click(this.loginButton);
   }
 }

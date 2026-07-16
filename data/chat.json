@@ -1,0 +1,4 @@
+{
+  "smokePrompt": "你好，请简单介绍一下 AIAP 平台。",
+  "followUpPrompt": "继续补充三个关键能力。"
+}

@@ -1,16 +1,28 @@
-import { Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 
-/**
- * 所有 Page Object 的基类，封装公共行为。
- * 各页面类继承它并声明自己的定位器与操作方法。
- */
 export abstract class BasePage {
   constructor(protected readonly page: Page) {}
 
-  /** 页面路径（相对 baseURL），子类必须实现 */
   abstract readonly path: string;
 
   async goto() {
-    await this.page.goto(this.path);
+    await this.page.goto(this.path, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    await this.page.waitForLoadState('domcontentloaded', { timeout: 90000 });
+  }
+
+  async waitForURL(expected: RegExp | string) {
+    await expect(this.page).toHaveURL(expected);
+  }
+
+  async fill(locator: Locator, value: string) {
+    await locator.fill(value);
+  }
+
+  async click(locator: Locator) {
+    await locator.click();
+  }
+
+  async expectVisible(locator: Locator) {
+    await expect(locator).toBeVisible();
   }
 }

@@ -1,11 +1,20 @@
-import { test, expect } from '../../fixtures';
+import { test } from '../../fixtures';
 import users from '../../data/users.json';
+import { expectChatInputReady, expectLoginWorkspace } from '../../utils/assertions';
+import { loginAndWaitForWorkspace } from '../../utils/actions';
+import { logFailureSummary, logPageState, logStep } from '../../utils/testLogger';
 
-// @smoke 标记的用例属于冒烟集，通过 npm run test:smoke 执行
-test('登录成功 @smoke', async ({ loginPage, page }) => {
-  await loginPage.goto();
-  await loginPage.login(users.admin.username, users.admin.password);
+test('登录成功 @smoke', async ({ loginPage, page, chatPage }) => {
+  try {
+    await logStep('打开登录页并完成登录');
+    await loginAndWaitForWorkspace(page, loginPage, users.admin.username, users.admin.password);
+    await logPageState(page, '登录提交后');
 
-  // TODO: 按实际登录后的页面调整断言
-  await expect(page).toHaveURL('/');
+    await logStep('校验登录成功后的主页面');
+    await expectLoginWorkspace(page);
+    await expectChatInputReady(chatPage.chatInput);
+  } catch (error) {
+    await logFailureSummary(page, '登录成功 @smoke', error);
+    throw error;
+  }
 });

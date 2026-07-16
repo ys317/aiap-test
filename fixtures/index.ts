@@ -1,18 +1,14 @@
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
+import { ChatPage } from '../pages/ChatPage';
+import { CreatePage } from '../pages/CreatePage';
 
-/**
- * 自定义 fixture：测试用例中直接注入 Page Object，
- * 不需要在每个用例里 new。
- *
- * 用法：
- *   import { test, expect } from '../../fixtures';
- *   test('登录成功', async ({ loginPage }) => { ... });
- */
 type Pages = {
   loginPage: LoginPage;
   homePage: HomePage;
+  chatPage: ChatPage;
+  createPage: CreatePage;
 };
 
 export const test = base.extend<Pages>({
@@ -22,6 +18,12 @@ export const test = base.extend<Pages>({
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
+  chatPage: async ({ page }, use) => {
+    await use(new ChatPage(page));
+  },
+  createPage: async ({ page }, use) => {
+    await use(new CreatePage(page));
+  },
 });
 
-export { expect } from '@playwright/test';
+export { expect };

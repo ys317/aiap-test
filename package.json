@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:smoke": "playwright test --grep @smoke",
-    "test:chromium": "playwright test --project=chromium",
+    "test": "playwright test && playwright show-report",
+    "test:smoke": "playwright test --grep @smoke && playwright show-report",
+    "test:chromium": "playwright test --project=chromium && playwright show-report",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
