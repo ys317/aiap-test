@@ -6,3 +6,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/reports/
+/转接报告.md 
+/AIAP 自动化测试体系建设（第一期）.md

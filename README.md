@@ -41,8 +41,6 @@ aiap-qa-platform/
 ├── data/                  # 测试数据（账号、参数等）
 ├── utils/                 # 公共工具函数
 ├── docs/                  # 项目文档
-├── 阶段一交付物/         # 第一阶段交付产物
-├── 阶段二交付物/         # 第二阶段交付产物
 ├── playwright.config.ts   # Playwright 配置
 └── package.json
 ```

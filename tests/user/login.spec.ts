@@ -4,7 +4,7 @@ import { expectChatInputReady, expectLoginWorkspace } from '../../utils/assertio
 import { loginAndWaitForWorkspace } from '../../utils/actions';
 import { logFailureSummary, logPageState, logStep } from '../../utils/testLogger';
 
-test('登录成功 @smoke', async ({ loginPage, page, chatPage }) => {
+test('登录 @smoke', async ({ loginPage, page, chatPage }) => {
   try {
     await logStep('打开登录页并完成登录');
     await loginAndWaitForWorkspace(page, loginPage, users.admin.username, users.admin.password);
